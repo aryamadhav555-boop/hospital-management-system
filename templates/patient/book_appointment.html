@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% extends 'base.html' %}
+{% block content %}
+
+<h3>Book Appointment</h3>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Select Doctor</label>
+        <select name="doctor" class="form-control">
+            {% for doctor in doctors %}
+                <option value="{{ doctor.id }}">
+                    {{ doctor.user.username }} - {{ doctor.specialization }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <input type="date" name="date" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <input type="time" name="time" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-success">Book</button>
+</form>
+
+{% endblock %}
+</title>
+</head>
+<body>
+
+</body>
+</html>

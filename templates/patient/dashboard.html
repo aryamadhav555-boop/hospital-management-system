@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Patient Dashboard</h3>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <a href="/book_appointment/" class="btn btn-success w-100">Book Appointment</a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="/medical_records/" class="btn btn-info w-100">View Medical Records</a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="/bills/" class="btn btn-warning w-100">View Bills</a>
+    </div>
+
+</div>
+<h2>Hospital Dashboard</h2>
+
+<a href="{% url 'add_doctor' %}">
+    <button>Add Doctor</button>
+</a>
+
+
+
+{% endblock %}
+
+</body>
+</html>
