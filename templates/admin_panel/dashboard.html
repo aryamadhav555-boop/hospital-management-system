@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Admin Dashboard</h3>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <a href="/admin_panel/manage_users/" class="btn btn-primary w-100">
+            Manage Users
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="/admin_panel/manage_doctors/" class="btn btn-success w-100">
+            Manage Doctors
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="/admin_panel/all_appointments/" class="btn btn-warning w-100">
+            View All Appointments
+        </a>
+    </div>
+</div>
+
+{% endblock %}
+
+</body>
+</html>

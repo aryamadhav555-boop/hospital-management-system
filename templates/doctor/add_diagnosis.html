@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Add Diagnosis</h3>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <textarea name="diagnosis" class="form-control" placeholder="Diagnosis"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <textarea name="prescription" class="form-control" placeholder="Prescription"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Submit</button>
+</form>
+
+{% endblock %}
+
+</body>
+</html>

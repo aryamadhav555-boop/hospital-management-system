@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Manage Doctors</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Specialization</th>
+    </tr>
+
+    {% for doctor in doctors %}
+    <tr>
+        <td>{{ doctor.user.username }}</td>
+        <td>{{ doctor.specialization }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
+
+</body>
+</html>

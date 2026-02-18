@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% extends 'base.html' %}
+{% block content %}
+
+<h3>Medical Records</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Date</th>
+        <th>Doctor</th>
+        <th>Diagnosis</th>
+        <th>Prescription</th>
+    </tr>
+
+    {% for record in records %}
+    <tr>
+        <td>{{ record.created_at }}</td>
+        <td>{{ record.doctor.user.username }}</td>
+        <td>{{ record.diagnosis }}</td>
+        <td>{{ record.prescription }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No Records Found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
+</title>
+</head>
+<body>
+
+</body>
+</html>
